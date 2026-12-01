@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>KÉMOLUX | Checkout</title><link rel="stylesheet" href="css/global.css"><link rel="stylesheet" href="css/collection.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
+<script src="js/store.js" defer></script></head><body><div class="shipping-bar"><div class="marquee-track"><span>Free shipping on all orders over ₦100,000 • KÉMOLUX • Elegance Within Reach •</span><span>Free shipping on all orders over ₦100,000 • KÉMOLUX • Elegance Within Reach •</span></div></div><header class="storefront-header">
+  <a class="storefront-wordmark" href="index.html" aria-label="KÉMOLUX collection">KÉMOLUX</a>
+  <nav class="storefront-actions" aria-label="Store actions">
+    <a class="header-icon" href="index.html" aria-label="Collection" title="Collection"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></a>
+    <a class="header-icon" href="index.html#collectionSearch" aria-label="Search products" title="Search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></a>
+    <a class="header-icon" href="wishlist.html" aria-label="Wishlist" title="Wishlist"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg><span id="wishCount" class="header-count">0</span></a>
+    <a class="header-icon" href="cart.html" aria-label="Shopping cart" title="Cart"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span id="cartCount" class="header-count">0</span></a>
+    <a class="header-icon" href="auth.html" aria-label="Account" title="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+  </nav>
+</header><main class="container"><h1 style="color:var(--purple)">Delivery details</h1><p>Your order and delivery information will be saved to your KÉMOLUX order record.</p><div class="form-card"><h2>Order summary</h2><div id="checkoutSummary"></div>
+<section class="transfer-payment-card" aria-labelledby="transfer-heading">
+<h2 id="transfer-heading">Bank transfer payment</h2>
+<p>Transfer the exact order total to the account below, then complete the payment confirmation fields.</p>
+<div class="transfer-account"><span>Account number</span><strong>9162102701</strong><button type="button" class="btn-ghost" onclick="navigator.clipboard.writeText('9162102701').then(()=>alert('Account number copied'))">Copy number</button></div>
+<div class="transfer-account"><span>Bank</span><strong>OPay</strong></div>
+<div class="transfer-account"><span>Account name</span><strong>Oluwakemi Salako</strong></div>
+</section>
+<form id="shipping-form"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" required placeholder="e.g. 080..."/><label for="address">Street address</label><input id="address" name="address" required placeholder="House number, street, nearest landmark"/><label for="city">City / Town</label><input id="city" name="city" required/><label for="state">State</label><input id="state" name="state" required/><label for="payerName">Account name used for the transfer</label><input id="payerName" name="payer_name" required autocomplete="name" placeholder="Name shown on the sending account">
+<label class="payment-check-label"><input type="checkbox" id="paymentMade" name="payment_made" value="Yes" required> I have made the bank transfer to the KÉMOLUX account above.</label>
+<label for="paymentReceipt">Upload payment receipt (image or PDF)</label><input id="paymentReceipt" name="payment_receipt" type="file" accept="image/*,application/pdf" required><small>Accepted: JPG, PNG, WEBP or PDF. Maximum 5 MB.</small>
+<label for="notes">Delivery notes (optional)</label><textarea id="notes" name="notes" rows="3" placeholder="Helpful directions or delivery notes"></textarea><button class="btn" type="submit">Submit order & payment receipt</button></form><p class="admin-note">Your receipt will be reviewed by the KÉMOLUX team. Your payment is not marked as verified until the team confirms it.</p></div></main>
+<footer class="kemolux-footer">
+  <div class="kemolux-footer-grid">
+    <!-- 1. Social media images -->
+    <section>
+      <h4>Connect with us</h4>
+      <div class="social-placeholder-grid">
+        <a class="social-placeholder" href="#" aria-label="Instagram"><img src="images/inst.jpeg" alt="Instagram icon"></a>
+        <a class="social-placeholder" href="#" aria-label="TikTok"><img src="images/tk.jpeg" alt="TikTok icon"></a>
+        <a class="social-placeholder" href="#" aria-label="WhatsApp"><img src="images/whats.jpeg" alt="WhatsApp icon"></a>
+      </div>
+    </section>
+    
+    <!-- 2. Store address -->
+    <section>
+      <h4>Address for Pick-ups</h4>
+      <p>Abijo, Lagos State, Nigeria</p>
+    </section>
+  </div>
+  
+  <!-- 3. FAQ -->
+  <div class="kemolux-footer-details">
+    <h4>Frequently asked questions</h4>
+    
+    <details>
+      <summary>How much does delivery cost?</summary>
+      <p>Delivery fees are not fixed. They are calculated based on your delivery location and will be confirmed before your order is processed.</p>
+    </details>
+    
+    <details>
+      <summary>How long does it take to receive my order?</summary>
+      <p>Orders are delivered within 2 to 7 days after your order has been placed and confirmed.</p>
+    </details>
+    
+    <details>
+      <summary>Is KÉMOLUX an online store or a physical store?</summary>
+      <p>KÉMOLUX is an online store. Pick-up is available by appointment only and must be scheduled in advance. All pick-ups are strictly held in Abijo, Lagos State.</p>
+    </details>
+    
+    <details>
+      <summary>Are the products as good as they look? Will I receive my order?</summary>
+      <p>Yes. Every order is fulfilled as placed, and the product images are a true representation of what you will receive.</p>
+    </details>
+    
+    <details>
+      <summary>How do I shop?</summary>
+      <p>Browse the collection and carefully read the description of each product to ensure it is exactly what you want before placing your order.</p>
+    </details>
+  </div>
+  
+  <!-- 4. Return and Refund Policy + Shipping Policy -->
+  <div class="kemolux-footer-details">
+    <details id="footer-return-refund">
+      <summary>Return and Refund Policy</summary>
+      <p>To request a return or refund, please contact the KÉMOLUX team with your order details. All requests are reviewed based on the condition of the item and proof of purchase.</p>
+    </details>
+    <details id="footer-shipping">
+      <summary>Shipping Policy</summary>
+      <p>Delivery arrangements and payment confirmation will be communicated using the details provided at checkout. Enjoy free shipping on all orders over ₦100,000.</p>
+    </details>
+  </div>
+  
+  <!-- 5. Copyright + Built by -->
+  <div class="kemolux-footer-bottom">
+    <span>© <span class="kemolux-year"></span> KÉMOLUX. <a href="admin.html">Admin</a></span>
+    <span>Built by Noctech <a href="https://www.noctech.online" target="_blank" rel="noopener">www.noctech.online</a></span>
+  </div>
+</footer>
+<script>document.querySelectorAll('.kemolux-year').forEach(el=>el.textContent=new Date().getFullYear());</script>
+
+</body></html>
