@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#6F2DA8">
+    <title>KÉMOLUX | Fashion Within Reach</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+
+  <body data-page="home">
+
+    <header class="header">
+      <a class="brand" href="index.html" aria-label="KÉMOLUX">KÉMOLUX</a>
+
+      <div class="tools">
+        <a class="tool home-nav" href="index.html" aria-label="Home" title="Home">
+          <svg viewBox="0 0 24 24">
+            <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z" />
+          </svg>
+        </a>
+
+        <button class="tool category-toggle" data-toggle-categories aria-label="Browse categories" title="Categories">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <button class="tool" data-search-toggle aria-label="Search" title="Search">
+          <svg viewBox="0 0 24 24">
+            <circle cx="10.8" cy="10.8" r="6.8" />
+            <path d="m16 16 5 5" />
+          </svg>
+        </button>
+
+        <a class="tool count-tool" href="wishlist.html" aria-label="Wishlist" title="Wishlist">
+          <svg viewBox="0 0 24 24">
+            <path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z" />
+          </svg>
+          <b data-wishlist-count>0</b>
+        </a>
+
+        <a class="tool count-tool" href="cart.html" aria-label="Cart" title="Cart">
+          <svg viewBox="0 0 24 24">
+            <path d="M2 3h2l2.4 12.2a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 1.9-1.4L22 7H5" />
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="18" cy="21" r="1" />
+          </svg>
+          <b data-cart-count>0</b>
+        </a>
+      </div>
+    </header>
+
+    <div class="category-drawer" id="categoryDrawer">
+      <div class="drawer-title">
+        SHOP BY CATEGORY
+        <button data-close-drawer>×</button>
+      </div>
+      <div id="categoryDrawerLinks"></div>
+    </div>
+
+    <div class="search-bar" id="searchBar">
+      <input id="globalSearch" placeholder="Search the collection...">
+      <a href="collection.html">VIEW RESULTS</a>
+      <button data-search-toggle>×</button>cate
+    </div>
+
+    <main>
+
+      <section class="home-hero kemolux-hero">
+        <video class="hero-video" autoplay muted loop playsinline poster="image/bounce.jpeg">
+          <source src="https://videos.pexels.com/video-files/3998428/3998428-hd_1920_1080_25fps.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-copy reveal">
+          <h1>KÉMOLUX </h1>
+          <p class="kicker">Elegance Within Reach.</p>
+          <p>KÉMOLUX is your ultimate shopping destination for fashion, bags, jewellery, cosmetics, and lifestyle essentials, offering a seamless shopping experience with flexible installment payment plans that make shopping more accessible and affordable.</p>
+          <div class="hero-buttons"><a class="button dark" href="collection.html?tag=bestseller">SHOP BEST SELLERS</a><a class="button outline" href="collection.html?tag=discount">SHOP THE SALE</a></div>
+        </div>
+        <div class="hero-announcement"><b>🔥 MEGA SALES IS LIVE!</b><span>Clothing | Cosmetics | Jewelry | Watches. Dec 13th-23rd.</span><a href="collection.html?tag=discount">SHOP THE SALE →</a></div>
+      </section>
+
+      <div class="trust-strip">
+        <div><b>01</b><span>QUALITY PRODUCTS</span></div>
+        <div><b>02</b><span>SECURE PAYMENTS</span></div>
+        <div><b>03</b><span>PERSONAL SERVICE</span></div>
+        <div><b>04</b><span>DELIVERY TRACKING</span></div>
+      </div>
+
+      <section class="home-feature section-wrap" id="featured" style="margin-bottom: -100px;">
+        <div class="section-head reveal">
+          <div>
+            <h2>Discounted picks</h2>
+            <p class="subline">Special prices on selected products</p>
+          </div>
+          <a class="under-link" href="collection.html?tag=discount">SHOP ALL DISCOUNTS</a>
+        </div>
+        <div class="product-grid" id="discountedGrid"></div>
+        <p class="empty-note" id="discountedEmpty">New discounted styles will appear here soon.</p>
+      </section>
+
+      <section class="home-feature best-section" style="margin-bottom: -100px;">
+        <div class="section-head reveal">
+          <div>
+            <h2>Best sellers</h2>
+            <p class="subline">1000+ pieces sold</p>
+          </div>
+          <a class="under-link" href="collection.html?tag=bestseller">VIEW BEST SELLERS</a>
+        </div>
+        <div class="product-grid" id="bestsellerGrid"></div>
+        <p class="empty-note" id="bestsellerEmpty">Our best-selling styles will appear here soon.</p>
+      </section>
+
+      <section class="home-feature new-section" style="background: white; margin-bottom: -100px;">
+        <div class="section-head reveal">
+          <div>
+            <h2>New arrivals</h2>
+            <p class="subline">Trending and restocked pieces</p>
+          </div>
+          <a class="under-link" href="collection.html?tag=new">DISCOVER NEW ARRIVALS</a>
+        </div>
+        <div class="product-grid" id="newarrivalGrid"></div>
+        <p class="empty-note" id="newarrivalEmpty">New arrivals will appear here soon.</p>
+      </section>
+
+      <section class="home-feature section-wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker"></p>
+            <h2>SHOP BY CATEGORY</h2>
+          </div>
+          <a class="under-link" href="collection.html">ALL PRODUCTS</a>
+        </div>
+        <div class="texture-links" id="textureLinks"></div>
+      </section>
+
+      <section class="brand-story" id="story" style="background: white;">
+        <div><img src="image/jney.jpeg" height="350px" width="390px"></div>
+        <div class="story-copy reveal">
+          <p style="font-style: italic;" class="kicker"></p>
+          <h2>ABOUT</h2>
+          <p>KÉMOLUX began its journey in August, 2024 as a jewellery brand, building its customer base through Facebook, TikTok, and referrals from friends and satisfied customers. What started as a passion for jewellery has grown into a broader fashion and lifestyle store with one simple mission:<em> to make fashion affordable and accessible to everyone.</em></p>
+            <p>Today, KÉMOLUX offers a variety of fashion and lifestyle essentials, including clothing, bags, jewellery, cosmetics, and more. To make shopping even more accessible, we introduced flexible installment payment plans across all our products, allowing customers to shop at their convenience and pay in manageable portions, making it easier for anyone who desires quality and style to own what they love.</p>
+           <p>KÉMOLUX operates strictly as an online store, with physical pickups available by appointment only. Our vision is to grow beyond our immediate community and reach customers across every part of Nigeria, making affordable fashion and convenient shopping accessible nationwide.</p>
+          <a class="under-link" href="collection.html">GET TO KNOW THE COLLECTION</a>
+        </div>
+      </section>
+
+<!-- FAQ HTML - NO 'open' attribute = all closed at first -->
+<section style="margin-bottom: -48px;" class="faq">
+  <hr>
+  <h1>Frequently asked questions</h1>
+  
+  <details>
+    <summary>How much does delivery cost?</summary>
+    <p>Delivery fees are not fixed. They are calculated based on your delivery location and will be confirmed before your order is processed.</p>
+  </details>
+  
+  <details>
+    <summary>How long does it take to receive my order?</summary>
+    <p>Orders are delivered within 2 to 7 days after your order has been placed and confirmed.</p>
+  </details>
+  
+  <details>
+    <summary>Is KÉMOLUX an online store or a physical store?</summary>
+    <p>KÉMOLUX is an online store. Pick-up is available by appointment only and must be scheduled in advance. All pick-ups are strictly held in Abijo, Lagos State.</p>
+  </details>
+  
+  <details>
+    <summary>Are the products as good as they look? Will I receive my order?</summary>
+    <p>Yes. Every order is fulfilled as placed, and the product images are a true representation of what you will receive.</p>
+  </details>
+  
+  <details>
+    <summary>How do I shop?</summary>
+    <p>Browse the collection and carefully read the description of each product to ensure it is exactly what you want before placing your order.</p>
+  </details>
+</section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase.js"></script>
+<script src="app.js"></script>
+
+  </body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wishlist | KÉMOLUX</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-page="wishlist">
+
+  <header class="header">
+    <a class="brand" href="index.html" aria-label="KÉMOLUX">KÉMOLUX</a>
+
+    <div class="tools">
+      <a class="tool home-nav" href="index.html" aria-label="Home" title="Home">
+        <svg viewBox="0 0 24 24">
+          <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z" />
+        </svg>
+      </a>
+
+      <button class="tool category-toggle" data-toggle-categories aria-label="Browse categories" title="Categories">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <button class="tool" data-search-toggle aria-label="Search" title="Search">
+        <svg viewBox="0 0 24 24">
+          <circle cx="10.8" cy="10.8" r="6.8" />
+          <path d="m16 16 5 5" />
+        </svg>
+      </button>
+
+      <a class="tool count-tool" href="wishlist.html" aria-label="Wishlist" title="Wishlist">
+        <svg viewBox="0 0 24 24">
+          <path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z" />
+        </svg>
+        <b data-wishlist-count>0</b>
+      </a>
+
+      <a class="tool count-tool" href="cart.html" aria-label="Cart" title="Cart">
+        <svg viewBox="0 0 24 24">
+          <path d="M2 3h2l2.4 12.2a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 1.9-1.4L22 7H5" />
+          <circle cx="9" cy="21" r="1" />
+          <circle cx="18" cy="21" r="1" />
+        </svg>
+        <b data-cart-count>0</b>
+      </a>
+    </div>
+  </header>
+
+  <div style="background: white;" class="category-drawer" id="categoryDrawer">
+    <div class="drawer-title">SHOP BY CATEGORY <button data-close-drawer aria-label="Close categories">×</button></div>
+    <div id="categoryDrawerLinks"></div>
+  </div>
+
+  <div class="search-bar" id="searchBar">
+    <input id="globalSearch" placeholder="Search the collection..." aria-label="Search products">
+    <button data-search-toggle aria-label="Close search">×</button>
+  </div>
+
+  <main style="background: white;" class="inner-page">
+    <p class="kicker">WISHLIST</p>
+    <div class="product-grid" id="wishlistPageGrid"></div>
+    <p class="empty-note" id="wishlistEmpty">Your wishlist is currently empty.</p>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

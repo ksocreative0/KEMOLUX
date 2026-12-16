@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KÉMOLUX Product Migration</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f5f2;
+      color: #211b1b;
+      padding: 24px;
+      max-width: 650px;
+      margin: 30px auto;
+    }
+    main {
+      background: white;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 5px 25px #00000010;
+    }
+    input, button {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 13px;
+      margin: 8px 0;
+      font-size: 16px;
+    }
+    button {
+      background: #211b1b;
+      color: white;
+      border: 0;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .5; }
+    #status {
+      white-space: pre-wrap;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+    .note { color: #665d5d; line-height: 1.5; }
+  </style>
+</head>
+<body>
+<main>
+  <h2>KÉMOLUX Product Migration</h2>
+  <p class="note">
+    This page transfers products and their pictures from this browser
+    into your Supabase product database. It does not delete your
+    original browser data.
+  </p>
+
+  <div id="loginArea">
+    <h3>Administrator sign-in</h3>
+    <input id="email" type="email" placeholder="Admin email">
+    <input id="password" type="password" placeholder="Admin password">
+    <button id="loginButton">SIGN IN</button>
+  </div>
+
+  <div id="migrationArea" hidden>
+    <p id="productCount"></p>
+    <button id="migrateButton">TRANSFER PRODUCTS TO SUPABASE</button>
+  </div>
+
+  <p id="status">Checking this browser...</p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase.js"></script>
+
+<script>
+(() => {
+  const client = window.kemoluxSupabase;
+  const status = document.getElementById("status");
+  const loginArea = document.getElementById("loginArea");
+  const migrationArea = document.getElementById("migrationArea");
+  const loginButton = document.getElementById("loginButton");
+  const migrateButton = document.getElementById("migrateButton");
+
+  const say = message => status.textContent = message;
+
+  const readLocalProducts = () => {
+    const raw = localStorage.getItem("kemolux_products");
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  };
+
+  function openMediaDB() {
+    return new Promise((resolve, reject) => {
+      const request = indexedDB.open("kemolux-product-media", 1);
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+  async function getMedia(key) {
+    const db = await openMediaDB();
+    return new Promise((resolve, reject) => {
+      const request = db
+        .transaction("images", "readonly")
+        .objectStore("images")
+        .get(key);
+
+      request.onsuccess = () => resolve(request.result?.dataUrl || null);
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+  function extensionFor(type) {
+    if (type === "image/png") return "png";
+    if (type === "image/webp") return "webp";
+    if (type === "image/jpeg") return "jpg";
+    return "jpg";
+  }
+
+  async function uploadImage(source, productId, index) {
+    let data = source;
+
+    if (typeof source === "string" && source.startsWith("idb:")) {
+      data = await getMedia(source.slice(4));
+      if (!data) {
+        throw new Error(
+          "Could not find an original image in browser storage: " + source
+        );
+      }
+    }
+
+    if (typeof data !== "string") return "";
+
+    if (/^https?:\/\//i.test(data)) return data;
+
+    if (!data.startsWith("data:image/")) {
+      throw new Error("Unsupported image format for product " + productId);
+    }
+
+    const blob = await (await fetch(data)).blob();
+    const extension = extensionFor(blob.type);
+    const filePath =
+      "migrated/" + productId + "-" + index + "-" +
+      Date.now() + "." + extension;
+
+    const { error } = await client.storage
+      .from("product-images")
+      .upload(filePath, blob, {
+        contentType: blob.type,
+        upsert: false
+      });
+
+    if (error) throw error;
+
+    const { data: publicData } = client.storage
+      .from("product-images")
+      .getPublicUrl(filePath);
+
+    return publicData.publicUrl;
+  }
+
+  function toDatabaseProduct(product, imageUrls) {
+    const price = Number(product.price || 0);
+    const minDeposit = Math.min(
+      Number(product.minDeposit || 0), price
+    );
+    const maxDeposit = Math.min(
+      Math.max(minDeposit, Number(product.maxDeposit || minDeposit)),
+      price
+    );
+
+    const allowedUnits = ["weeks", "months", "both"];
+    const unit = allowedUnits.includes(product.periodUnit)
+      ? product.periodUnit : "weeks";
+
+    const minPeriods = Math.max(1, Number(product.minPeriods || 1));
+    const maxPeriods = Math.min(
+      36, Math.max(minPeriods, Number(product.maxPeriods || 6))
+    );
+
+    const row = {
+      title: String(product.name || "Untitled product"),
+      category: String(product.category || "Wigs"),
+      description: String(product.description || ""),
+      price,
+      discount_percent: Number(product.discountPercent || 0),
+      image_urls: imageUrls,
+      varieties: Array.isArray(product.variants) ? product.variants : [],
+      installment_min_deposit: minDeposit,
+      installment_max_deposit: maxDeposit,
+      period_unit: unit,
+      min_periods: minPeriods,
+      max_periods: maxPeriods,
+      is_active: product.active !== false,
+      is_archived: product.archived === true,
+      show_discounted:
+        product.discount === true || Number(product.discountPercent || 0) > 0,
+      show_bestseller: product.bestseller === true,
+      show_new_arrival: product.newarrival === true
+    };
+
+    const numericId = Number(product.id);
+    if (Number.isSafeInteger(numericId) && numericId > 0) {
+      row.id = numericId;
+    }
+
+    return row;
+  }
+
+  async function checkAdmin() {
+    if (!client) {
+      say("Supabase is not configured. Check supabase-config.js.");
+      return false;
+    }
+
+    const { data, error } = await client.auth.getSession();
+    if (error) throw error;
+
+    const user = data.session?.user;
+    if (!user || user.app_metadata?.role !== "admin") return false;
+
+    loginArea.hidden = true;
+    migrationArea.hidden = false;
+    return true;
+  }
+
+  async function preparePage() {
+    try {
+      const products = readLocalProducts();
+      document.getElementById("productCount").textContent =
+        products.length + " product(s) found in this browser.";
+
+      if (!products.length) {
+        say(
+          "No products were found under kemolux_products in this browser. " +
+          "Make sure you opened this page on the same website address " +
+          "and browser where you originally added your products."
+        );
+        migrateButton.disabled = true;
+        return;
+      }
+
+      const signedIn = await checkAdmin();
+      if (signedIn) {
+        say("Admin verified. Your original browser catalogue is ready.");
+      } else {
+        say("Please sign in using your existing administrator account.");
+      }
+    } catch (error) {
+      say("Could not inspect browser data: " + error.message);
+    }
+  }
+
+  loginButton.addEventListener("click", async () => {
+    loginButton.disabled = true;
+    try {
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      const { error } = await client.auth.signInWithPassword({
+        email, password
+      });
+      if (error) throw error;
+
+      if (!(await checkAdmin())) {
+        throw new Error("This account does not have admin access.");
+      }
+
+      say("Admin verified. Your catalogue is ready to transfer.");
+    } catch (error) {
+      say("Sign-in failed: " + error.message);
+    } finally {
+      loginButton.disabled = false;
+    }
+  });
+
+  migrateButton.addEventListener("click", async () => {
+    migrateButton.disabled = true;
+
+    try {
+      const { data: sessionData } = await client.auth.getSession();
+      const user = sessionData.session?.user;
+
+      if (!user || user.app_metadata?.role !== "admin") {
+        throw new Error("Please sign in with your administrator account first.");
+      }
+
+      const products = readLocalProducts();
+
+      const { data: existing, error: existingError } = await client
+        .from("kemolux_products")
+        .select("id");
+
+      if (existingError) throw existingError;
+
+      const existingIds = new Set((existing || []).map(row => String(row.id)));
+
+      let transferred = 0;
+      let skipped = 0;
+
+      for (let i = 0; i < products.length; i++) {
+        const product = products[i];
+        const numericId = Number(product.id);
+        const hasNumericId =
+          Number.isSafeInteger(numericId) && numericId > 0;
+
+        if (hasNumericId && existingIds.has(String(numericId))) {
+          skipped++;
+          continue;
+        }
+
+        say(
+          "Transferring product " + (i + 1) + " of " +
+          products.length + ":\n" + (product.name || "Untitled product")
+        );
+
+        const sources =
+          Array.isArray(product.images) && product.images.length
+            ? product.images
+            : (product.image ? [product.image] : []);
+
+        const imageUrls = [];
+
+        for (let j = 0; j < sources.length; j++) {
+          const source = sources[j];
+          let imageSource = source;
+
+          if (
+            typeof source === "string" &&
+            !source.startsWith("idb:") &&
+            !source.startsWith("data:image/") &&
+            product.imageKeys?.[j]
+          ) {
+            // Use the original IndexedDB image when a key exists.
+            imageSource = "idb:" + product.imageKeys[j];
+          }
+
+          const url = await uploadImage(
+            imageSource, product.id || i, j
+          );
+          if (url) imageUrls.push(url);
+        }
+
+        const row = toDatabaseProduct(product, imageUrls);
+
+        const { error } = await client
+          .from("kemolux_products")
+          .insert(row);
+
+        if (error) throw error;
+
+        if (hasNumericId) existingIds.add(String(numericId));
+        transferred++;
+      }
+
+      say(
+        "MIGRATION FINISHED\n\n" +
+        "Transferred: " + transferred + "\n" +
+        "Already in Supabase and skipped: " + skipped + "\n\n" +
+        "Your original browser products have not been deleted."
+      );
+    } catch (error) {
+      console.error(error);
+      say(
+        "MIGRATION STOPPED\n\n" + error.message +
+        "\n\nYour original browser catalogue has not been deleted. " +
+        "You can safely report this message before trying again."
+      );
+    } finally {
+      migrateButton.disabled = false;
+    }
+  });
+
+  preparePage();
+})();
+</script>
+</body>
+</html>

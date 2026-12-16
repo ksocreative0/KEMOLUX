@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collection | KÉMOLUX</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body style="background: white;"  data-page="collection">
+
+
+  <header class="header">
+    <a class="brand" href="index.html" aria-label="KÉMOLUX">KÉMOLUX</a>
+
+    <div class="tools">
+      <a class="tool home-nav" href="index.html" aria-label="Home" title="Home">
+        <svg viewBox="0 0 24 24">
+          <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z" />
+        </svg>
+      </a>
+
+      <button class="tool category-toggle" data-toggle-categories aria-label="Browse categories" title="Categories">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <button class="tool" data-search-toggle aria-label="Search" title="Search">
+        <svg viewBox="0 0 24 24">
+          <circle cx="10.8" cy="10.8" r="6.8" />
+          <path d="m16 16 5 5" />
+        </svg>
+      </button>
+
+      <a class="tool count-tool" href="wishlist.html" aria-label="Wishlist" title="Wishlist">
+        <svg viewBox="0 0 24 24">
+          <path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z" />
+        </svg>
+        <b data-wishlist-count>0</b>
+      </a>
+
+      <a class="tool count-tool" href="cart.html" aria-label="Cart" title="Cart">
+        <svg viewBox="0 0 24 24">
+          <path d="M2 3h2l2.4 12.2a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 1.9-1.4L22 7H5" />
+          <circle cx="9" cy="21" r="1" />
+          <circle cx="18" cy="21" r="1" />
+        </svg>
+        <b data-cart-count>0</b>
+      </a>
+    </div>
+  </header>
+
+  <div class="category-drawer" id="categoryDrawer">
+    <div class="drawer-title">SHOP BY CATEGORY <button data-close-drawer>×</button></div>
+    <div id="categoryDrawerLinks"></div>
+  </div>
+
+  <div class="search-bar" id="searchBar">
+    <input id="globalSearch" placeholder="Search the collection...">
+    <button data-search-toggle>×</button>
+  </div>
+
+  <main>
+    <section class="collection-banner collection-hero">
+      <div class="collection-hero-copy">
+        <p>Shop what you love and spread the cost with our flexible installment plans.</p>
+        <a class="button dark" href="#catalogueGrid">EXPLORE THE COLLECTION</a>
+      </div>
+      <div class="collection-hero-image" role="img" aria-label="KÉMOLUX fashion and beauty collection"></div>
+    </section>
+
+    <div class="collection-layout">
+      <aside class="filters">
+        <p class="kicker">CATEGORIES</p>
+        <button class="filter-link selected" data-filter="All">All products</button>
+        <div id="sideFilters"></div>
+        <div class="filter-note">Need help choosing? <a href="#" data-whatsapp>Speak with KÉMOLUX</a></div>
+      </aside>
+
+      <section style="background: white;"  class="catalogue">
+        <div class="catalogue-toolbar">
+          <div>
+            <p class="kicker"></p>
+            <strong id="resultCount">All products</strong>
+          </div>
+          <div class="catalogue-controls">
+            <input id="catalogueSearch" placeholder="Search products...">
+            <select id="sortProducts">
+              <option value="featured">Featured</option>
+              <option value="low">Price: low to high</option>
+              <option value="high">Price: high to low</option>
+              <option value="az">Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mobile-categories" id="mobileCategories"></div>
+
+        <div class="product-grid catalogue-grid" id="catalogueGrid"></div>
+
+
+        <div class="empty-catalogue" id="catalogueEmpty" hidden>
+          <h3>No matching products</h3>
+          <p>Try another category or search term.</p>
+   
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
