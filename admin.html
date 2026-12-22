@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>KÉMOLUX | Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-page="admin">
+
+  <!-- ADMIN LOCK / LOGIN -->
+  <div class="admin-lock" id="adminLock">
+    <form class="admin-lock-panel" id="adminLoginForm">
+      <span class="brand">KÉMOLUX</span>
+      <p style="color: red;" class="kicker">ADMIN ACCESS ONLY</p>
+
+      <label>
+        Email address
+        <input name="email" type="email" required autocomplete="username">
+      </label>
+
+      <label>
+        Password
+        <input name="password" type="password" required autocomplete="current-password">
+      </label>
+
+      <button class="button dark" type="submit">SIGN IN</button>
+      <button class="button dark"><a href="index.html"> BACK TO STORE</a></button>
+      <p id="adminLoginError" class="subline" role="alert"></p>
+    </form>
+  </div>
+
+  <!-- ADMIN APP -->
+  <div class="admin-shell" id="adminApp" hidden>
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+      <span class="brand">KÉMOLUX</span>
+ 
+
+      <nav class="admin-tabs" aria-label="Admin sections">
+        <a class="selected" href="#overview" data-admin-tab="overview">Overview</a>
+        <a href="#products" data-admin-tab="products">All products</a>
+        <a href="#homepage" data-admin-tab="homepage">Homepage sections</a>
+        <a href="#allorders" data-admin-tab="allorders">All customer orders</a>
+        <a href="#completed" data-admin-tab="completed">Completed orders</a>
+        <a href="#delivered" data-admin-tab="delivered">Delivery records</a>
+        <a href="#customers" data-admin-tab="customers">Customers</a>
+        <a href="#settings" data-admin-tab="settings">Bank and store settings</a>
+      </nav>
+
+      <div class="admin-sidebar-actions">
+        <button><a href="index.html">VIEW STORE</a></button>
+        <button type="button" id="adminSignOut">SIGN OUT</button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="admin-main">
+
+      <header class="admin-top">
+        <div>
+          <p class="kicker">CONTROL CENTRE</p>
+<a href="migrate-products.html">MIGRATE</a>
+        </div>
+      </header>
+
+      <!-- OVERVIEW -->
+      <section id="overview" class="admin-stats admin-panel is-active">
+        <article>
+          <span>Products in catalogue</span>
+          <strong id="statProducts">0</strong>
+        </article>
+        <article>
+          <span>Homepage placements</span>
+          <strong id="statFeatured">0</strong>
+        </article>
+        <article>
+          <span>Orders recorded</span>
+          <strong id="statOrders">0</strong>
+        </article>
+        <article>
+          <span>Outstanding balances</span>
+          <strong id="statOutstanding">₦0</strong>
+        </article>
+      </section>
+
+      <!-- HOMEPAGE -->
+      <section class="admin-section admin-panel" id="homepage">
+        <div class="admin-section-head">
+          <div>
+            <p class="kicker">STOREFRONT MERCHANDISING</p>
+          </div>
+        </div>
+
+        <div class="placement-grid">
+          <div class="placement-card">
+            <h3>Discounted products</h3>
+            <div id="placement-discount"></div>
+          </div>
+          <div class="placement-card">
+            <h3>Best sellers</h3>
+            <div id="placement-bestseller"></div>
+          </div>
+          <div class="placement-card">
+            <h3>New arrivals</h3>
+            <div id="placement-new"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUCTS -->
+      <section class="admin-section admin-panel" id="products">
+        <div class="admin-section-head">
+          <div>
+            <p class="kicker">CATALOGUE MANAGEMENT</p>
+          </div>
+          <button class="button dark" id="newProductButton">ADD PRODUCT</button>
+        </div>
+
+        <div class="admin-product-layout">
+          <form class="admin-form" id="productForm">
+            <h3 id="productFormTitle">Add a product</h3>
+            <input type="hidden" name="id">
+
+            <label>Product title<input name="name" required></label>
+            <label>Category<select name="category" id="adminCategory"></select></label>
+            <label>Regular price (₦)<input name="price" type="number" min="1" required></label>
+            <label>Discount percentage (%)<input name="discountPercent" type="number" min="0" max="100" value="0"></label>
+            <label>Short description<textarea name="description" rows="3"></textarea></label>
+            <label>Product pictures<input name="images" id="productImages" type="file" accept="image/*" multiple></label>
+
+            <div id="imagePreview" class="image-preview"></div>
+
+            <label>Product varieties</label>
+            <div id="variantFields"></div>
+            <button type="button" class="button outline" id="addVariant">ADD VARIETY</button>
+
+            <label>Installment minimum first payment (₦)<input name="minDeposit" type="number" min="1" required></label>
+            <label>Maximum first payment (₦)<input name="maxDeposit" type="number" min="1" required></label>
+
+            <label>Allowed installment unit
+              <select name="periodUnit">
+                <option value="weeks">Weeks</option>
+                <option value="months">Months</option>
+                <option value="both">Weeks or months</option>
+              </select>
+            </label>
+
+            <label>Minimum number of periods<input name="minPeriods" type="number" min="1" max="36" value="2" required></label>
+            <label>Maximum number of periods<input name="maxPeriods" type="number" min="1" max="36" value="6" required></label>
+
+            <label class="check-label"><input type="checkbox" name="active" checked> Active in collection</label>
+            <label class="check-label"><input type="checkbox" name="discount"> Show in discounted products</label>
+            <label class="check-label"><input type="checkbox" name="bestseller"> Show in best sellers</label>
+            <label class="check-label"><input type="checkbox" name="newarrival"> Show in new arrivals</label>
+
+            <div class="form-actions">
+              <button class="button dark">SAVE PRODUCT</button>
+              <button type="button" class="button outline" id="cancelProduct">CLEAR</button>
+            </div>
+          </form>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Discount</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ALL ORDERS -->
+      <section class="admin-section admin-panel" id="allorders">
+        <p class="kicker">ORDER HISTORY</p>
+        <div id="cloudAllOrders">
+          <p>All customer order records will appear here after admin sign-in.</p>
+        </div>
+      </section>
+
+
+      <!-- COMPLETED -->
+      <section class="admin-section admin-panel" id="completed">
+        <p class="kicker">COMPLETED ORDERS</p>
+        <div id="cloudCompletedOrders"></div>
+      </section>
+
+      <!-- DELIVERED -->
+      <section class="admin-section admin-panel" id="delivered">
+        <p class="kicker">DELIVERY RECORDS</p>
+        <div id="cloudDeliveredOrders"></div>
+      </section>
+
+      <!-- CUSTOMERS -->
+      <section class="admin-section admin-panel" id="customers">
+        <p class="kicker">CUSTOMER RECORDS</p>
+        <div id="cloudAdminCustomers"></div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="admin-section admin-panel" id="settings">
+        <p class="kicker">STORE CONFIGURATION</p>
+
+        <form class="admin-form bank-settings" id="bankSettingsForm">
+          <label>Bank name<input name="bankName" required></label>
+          <label>Account number<input name="accountNumber" inputmode="numeric" maxlength="10" required></label>
+          <label>Account name<input name="accountName" required></label>
+          <label>WhatsApp contact<input name="whatsapp"></label>
+          <label>Instagram URL<input name="instagram"></label>
+          <label>Formspree endpoint (for order and collection notifications)<input name="formspreeEndpoint" type="url" placeholder="https://formspree.io/f/your-form-id"></label>
+          <button class="button dark">SAVE BANK DETAILS</button>
+          <p id="bankSettingsStatus" class="subline"></p>
+        </form>
+
+        <div class="policy-warning">Customer profiles, submitted orders, manually confirmed payments and installment tracking are stored in Supabase. The original product catalogue, cart, wishlist and some store settings still use browser storage and are not automatically shared across devices.</div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase.js"></script>
+  <script src="app.js"></script>
+  <script src="admin-auth.js"></script>
+  <script src="admin-cloud.js"></script>
+
+</body>
+</html>
