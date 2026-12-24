@@ -71,8 +71,7 @@
 
         <section style="background: white;"class="account-panel">
           <h2>Delivery information</h2>
-
-          <form id="checkoutForm">
+<form id="checkoutForm" action="https://formspree.io/f/xaqvqeje" method="POST">
             <label>
               Full name
               <input name="name" required>
@@ -127,8 +126,11 @@
               <p id="accountNameDisplay"></p>
               <small>Transfer the amount shown to the bank account above.<br> Your order will be placed immediately and will remain awaiting confirmation until KÉMOLUX confirms the payment.</small>
             </div>
-
-            <button class="button dark" type="submit">PLACE ORDER</button>
+  <label>
+    <input type="checkbox" id="paymentCheck" name="payment_confirmed" value="Yes" required>
+    I confirm that I have made payment and willing to share reciept when necessary.
+  </label>
+            <button class="button dark" type="submit" id="submitBtn" disabled>PLACE ORDER</button>      
           </form>
         </section>
 
@@ -144,6 +146,12 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="supabase.js"></script><script src="app.js"></script><script src="checkout-auth.js"></script>
-
+<script>
+  const check = document.getElementById('paymentCheck');
+  const btn = document.getElementById('submitBtn');
+  check.addEventListener('change', () => {
+    btn.disabled = !check.checked;
+  });
+</script>
   </body>
 </html>
